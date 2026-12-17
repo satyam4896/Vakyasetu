@@ -75,7 +75,7 @@ On Ubuntu/WSL also run `sudo apt install python3.11-dev`.
 git clone https://github.com/satyam4896/Vakyasetu.git
 cd Vakyasetu
 python3.11 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-inference.txt
 huggingface-cli login
 ```
 
@@ -84,7 +84,7 @@ The base model is gated: first accept its terms at
 then log in with a Hugging Face access token.
 
 ```python
-from translator import Translator                 # ml/translator.py
+from ml.translator import Translator
 t = Translator("models/adapter")                  # load ONCE, at server start-up
 t.translate("बालकः विद्यालयं गच्छति।")             # -> {"translation": "..."}
 ```
@@ -122,7 +122,8 @@ python3 ml/scripts/bootstrap_eval.py
 ```
 To run the fast contract test suite:
 ```bash
-pytest tests/test_translator.py -v
+pip install pytest
+python -m pytest tests/test_translator.py -v
 ```
 
 ---
@@ -241,7 +242,7 @@ Run it once only. Reinstalling the toolkit removes the patch.
 │   │   └── baseline_inference.ipynb first notebook: base model on NCERT sentences
 │   ├── data/                  small hand-written files (NCERT test sentences)
 │   └── outputs/               small result files (NCERT evaluations, scores)
-├── backend/                   coming: API that merges the three modules
+├── backend/                   API and integration modules
 ├── frontend/                  coming: the web interface
 └── data/                      generated, git-ignored (processed/, lora_full/, ...)
 ```
@@ -251,6 +252,8 @@ Run it once only. Reinstalling the toolkit removes the patch.
 ---
 
 ## 🛣️ Roadmap
+
+The translation module is independently testable. Integration code for the grammar and translation branches exists on main; end-to-end readiness should be confirmed by running the integrated application. The checklist below tracks work described by the original project documentation.
 
 - [x] Clean the Sāmayik data and fine-tune IndicTrans2 with LoRA
 - [x] Evaluate against the base model on the official test split
