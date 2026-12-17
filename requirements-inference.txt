@@ -1,0 +1,12 @@
+# Lightweight translation-only environment; Python 3.11.
+# Install a PyTorch build suitable for your CPU/GPU before the remaining dependencies if needed.
+torch>=2.0
+transformers==4.46.3
+peft==0.13.2
+huggingface_hub==0.36.2
+indictranstoolkit==1.1.1
+indic-nlp-library-itt==0.1.1
+sentencepiece==0.2.2
+sacremoses==0.2.0
+accelerate>=0.34
+safetensors>=0.4
